@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vampire Survival Browser - 時間生存型アクションゲーム">
+    <title>Vampire Survival Browser</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- タイトル画面 -->
+        <div id="title-screen" class="screen">
+            <h1 class="game-title">Vampire Survival Browser</h1>
+            <p class="game-subtitle">制限時間まで生き残れ！</p>
+            <button id="start-btn" class="menu-btn">ゲームスタート</button>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen hidden">
+            <canvas id="game-canvas"></canvas>
+            <div id="hud">
+                <div id="hp-bar-container">
+                    <div id="hp-bar"></div>
+                    <span id="hp-text">HP: 100/100</span>
+                </div>
+                <div id="game-info">
+                    <span id="timer">TIME: 20:00</span>
+                    <span id="score">SCORE: 0</span>
+                    <span id="level">LV: 1</span>
+                </div>
+                <div id="exp-bar-container">
+                    <div id="exp-bar"></div>
+                </div>
+            </div>
+            <!-- モバイル用十字キー -->
+            <div id="dpad">
+                <button id="dpad-up" class="dpad-btn" aria-label="上">▲</button>
+                <button id="dpad-left" class="dpad-btn" aria-label="左">◀</button>
+                <button id="dpad-center" class="dpad-center"></button>
+                <button id="dpad-right" class="dpad-btn" aria-label="右">▶</button>
+                <button id="dpad-down" class="dpad-btn" aria-label="下">▼</button>
+            </div>
+        </div>
+
+        <!-- レベルアップ選択画面 -->
+        <div id="levelup-screen" class="screen hidden">
+            <h2 class="levelup-title">レベルアップ！</h2>
+            <div id="levelup-options"></div>
+        </div>
+
+        <!-- リザルト画面 -->
+        <div id="result-screen" class="screen hidden">
+            <h2 id="result-title">ゲームオーバー</h2>
+            <div id="result-stats">
+                <p>生存時間: <span id="result-time">00:00</span></p>
+                <p>撃破数: <span id="result-kills">0</span></p>
+                <p>スコア: <span id="result-score">0</span></p>
+            </div>
+            <div class="result-buttons">
+                <button id="retry-btn" class="menu-btn">リトライ</button>
+                <button id="title-btn" class="menu-btn secondary">タイトルへ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+
+</html>
